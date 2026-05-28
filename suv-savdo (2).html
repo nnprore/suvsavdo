@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>💧 Suv Savdo</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sky:#0ea5e9;--sky2:#0284c7;--sky3:#e0f2fe;
+  --ink:#0c1a2e;--ink2:#3a5068;--ink3:#8faab8;
+  --mint:#10b981;--rose:#f43f5e;--rose2:#ffe4e6;
+  --card:#ffffff;--bg:#f1f8fe;--border:#bfdbf7;
+  --r:18px;--sh:0 4px 24px rgba(14,165,233,.13);
+}
+html,body{height:100%;overflow-x:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:4rem}
+.header{background:linear-gradient(150deg,#0ea5e9 0%,#0369a1 100%);padding:1.4rem 1.2rem 3.2rem;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.07)}
+.header::after{content:'';position:absolute;bottom:-32px;left:0;right:0;height:64px;background:var(--bg);border-radius:60% 60% 0 0}
+.hrow{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.hbrand{display:flex;align-items:center;gap:11px}
+.hicon{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid rgba(255,255,255,.3)}
+.hname{font-family:'Sora',sans-serif;font-size:17px;font-weight:800;color:#fff;line-height:1.15}
+.hdate{font-size:11px;color:rgba(255,255,255,.75);margin-top:2px}
+.hnav{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;padding:9px 16px;border-radius:10px;font-size:13px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sync-row{display:flex;align-items:center;gap:8px;margin-top:10px;position:relative;z-index:1}
+.sync-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:7px 14px;border-radius:9px;font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:5px}
+.sync-status{font-size:11px;color:rgba(255,255,255,.7)}
+.wrap{padding:0 1rem;margin-top:-.3rem;position:relative;z-index:2}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.3rem}
+.scard{background:var(--card);border-radius:var(--r);padding:1rem 1.1rem;border:1px solid var(--border);box-shadow:var(--sh)}
+.scard .sl{font-size:11.5px;color:var(--ink2);font-weight:500;margin-bottom:5px}
+.scard .sv{font-family:'Sora',sans-serif;font-size:24px;font-weight:800;line-height:1;color:var(--ink)}
+.scard .ss{font-size:11px;color:var(--ink3);margin-top:3px}
+.scard.gr .sv{color:var(--mint)}
+.sec{font-size:11.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px}
+.plist{display:flex;flex-direction:column;gap:10px;margin-bottom:1.3rem}
+.pc{background:var(--card);border-radius:var(--r);padding:1rem 1.1rem;border:1px solid var(--border);box-shadow:var(--sh)}
+.ptop{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.pn{font-family:'Sora',sans-serif;font-size:15.5px;font-weight:700}
+.pp{font-size:11.5px;color:var(--ink2);margin-top:2px}
+.dbtn{background:var(--rose2);border:none;color:var(--rose);width:34px;height:34px;border-radius:9px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;-webkit-tap-highlight-color:transparent}
+.crow{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:14px;overflow:hidden}
+.cbtn{width:60px;height:60px;border:none;font-size:28px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+.cbtn.mn{background:#e0f2fe;color:var(--sky)}
+.cbtn.pl{background:var(--sky);color:#fff}
+.cbtn:active{opacity:.65}
+.cdp{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;height:60px;border-left:1.5px solid var(--border);border-right:1.5px solid var(--border);background:#fff}
+.cn{font-family:'Sora',sans-serif;font-size:26px;font-weight:800;line-height:1;color:var(--ink)}
+.cl{font-size:10.5px;color:var(--ink3);margin-top:1px}
+.psub{text-align:right;font-size:12.5px;font-weight:600;color:var(--mint);margin-top:9px}
+.empty{text-align:center;padding:2.2rem 1rem;color:var(--ink3);background:var(--card);border-radius:var(--r);border:1.5px dashed var(--border)}
+.empty .ei{font-size:38px;margin-bottom:10px}
+.aform{background:var(--card);border-radius:var(--r);padding:1.2rem;border:1px solid var(--border);box-shadow:var(--sh)}
+.atitle{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--ink2);margin-bottom:13px}
+.fcol{display:flex;flex-direction:column;gap:10px}
+input[type="text"],input[type="number"]{width:100%;padding:13px 15px;border:1.5px solid var(--border);border-radius:11px;font-size:15px;font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--bg);outline:none;-webkit-appearance:none;appearance:none}
+input:focus{border-color:var(--sky);background:#fff;box-shadow:0 0 0 3px rgba(14,165,233,.12)}
+.abtn{width:100%;padding:15px;background:linear-gradient(135deg,var(--sky),var(--sky2));color:#fff;border:none;border-radius:13px;font-size:15.5px;font-weight:700;font-family:'Sora',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:0 4px 16px rgba(14,165,233,.35)}
+.abtn:active{opacity:.82}
+.hhdr{display:flex;align-items:center;gap:10px;margin-bottom:1.3rem}
+.bbtn{background:var(--card);border:1.5px solid var(--border);color:var(--sky);padding:9px 16px;border-radius:10px;font-size:13px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer}
+.hcards{display:flex;flex-direction:column;gap:12px}
+.hc{background:var(--card);border-radius:var(--r);padding:1.1rem;border:1px solid var(--border);box-shadow:var(--sh)}
+.dhdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+.dd{font-family:'Sora',sans-serif;font-size:14.5px;font-weight:700}
+.dt{font-size:13.5px;font-weight:600;color:var(--mint)}
+.hr2{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0}
+.hn{color:var(--ink2)}
+.hv{font-weight:600;color:var(--ink)}
+.hfoot{margin-top:8px;padding-top:7px;border-top:1px solid var(--border);font-size:11.5px;color:var(--ink3)}
+.nohist{text-align:center;padding:3rem 1rem;color:var(--ink3);font-size:14px;line-height:1.6}
+.toast{position:fixed;bottom:1.8rem;left:50%;transform:translateX(-50%) translateY(10px);background:var(--ink);color:#fff;padding:11px 22px;border-radius:12px;font-size:13.5px;font-weight:500;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:999;white-space:nowrap;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="hrow">
+    <div class="hbrand">
+      <div class="hicon">💧</div>
+      <div>
+        <div class="hname">Suv Savdo Daftari</div>
+        <div class="hdate" id="today-lbl">—</div>
+      </div>
+    </div>
+    <button class="hnav" id="nav-btn">📋 Tarix</button>
+  </div>
+  <div class="sync-row">
+    <button class="sync-btn" id="sync-btn">☁️ Saqlash</button>
+    <button class="sync-btn" id="load-btn">📥 Yuklash</button>
+    <span class="sync-status" id="sync-status">Tayyor</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="v-main">
+    <div class="stats">
+      <div class="scard">
+        <div class="sl">Bugun sotildi</div>
+        <div class="sv" id="s-qty">0</div>
+        <div class="ss">dona</div>
+      </div>
+      <div class="scard gr">
+        <div class="sl">Bugungi daromad</div>
+        <div class="sv" id="s-sum">0</div>
+        <div class="ss">so'm</div>
+      </div>
+    </div>
+
+    <div class="sec">Suv turlari</div>
+    <div class="plist" id="plist"></div>
+
+    <div class="aform">
+      <div class="atitle">➕ Yangi suv turi qo'shish</div>
+      <div class="fcol">
+        <input type="text" id="inp-name" placeholder="Suv nomi (masalan: 0.5L Nestle)" autocomplete="off">
+        <input type="number" id="inp-price" placeholder="Narxi (so'm)" min="1" inputmode="numeric">
+        <button class="abtn" id="add-btn">✅ Qo'shish</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="v-hist" style="display:none">
+    <div class="hhdr">
+      <button class="bbtn" id="back-btn">← Orqaga</button>
+      <span style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700">Kunlik tarix</span>
+    </div>
+    <div class="hcards" id="hlist"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var BOT_TOKEN = '8054889843:AAGkcIr_C85KV4m4_gRSOlseu3IExgweqYg';
+var CHAT_ID = '7022571191';
+var DB = { products: [], days: {} };
+
+// ── SANA ──────────────────────────────────────────────────────
+function todayKey() {
+  var d = new Date();
+  var m = d.getMonth() + 1;
+  var day = d.getDate();
+  return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
+}
+
+// ── LOCAL STORAGE ─────────────────────────────────────────────
+function loadLocal() {
+  try {
+    var r = localStorage.getItem('ssd_v4');
+    if (r) DB = JSON.parse(r);
+  } catch(e) {}
+  if (!Array.isArray(DB.products)) DB.products = [];
+  if (typeof DB.days !== 'object' || !DB.days) DB.days = {};
+}
+
+function saveLocal() {
+  try { localStorage.setItem('ssd_v4', JSON.stringify(DB)); } catch(e) {}
+}
+
+// ── TELEGRAM ─────────────────────────────────────────────────
+function setStatus(msg) {
+  document.getElementById('sync-status').textContent = msg;
+}
+
+function sendToTelegram(text) {
+  var url = 'https://api.telegram.org/bot' + BOT_TOKEN + '/sendMessage';
+  return fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: CHAT_ID, text: text, parse_mode: 'HTML' })
+  });
+}
+
+function saveToTelegram() {
+  setStatus('⏳ Saqlanmoqda...');
+  var text = '💾 SUVSAVDO_BACKUP\n' + JSON.stringify(DB);
+  sendToTelegram(text)
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (d.ok) {
+        setStatus('✅ Saqlandi!');
+        toast('✅ Telegramga saqlandi!');
+      } else {
+        setStatus('❌ Xato');
+        toast('❌ Xato: ' + (d.description || 'ulanmadi'));
+      }
+    })
+    .catch(function() { setStatus('❌ Internet yo\'q'); toast('❌ Internet yo\'q!'); });
+}
+
+function loadFromTelegram() {
+  setStatus('⏳ Yuklanmoqda...');
+  var url = 'https://api.telegram.org/bot' + BOT_TOKEN + '/getUpdates?limit=100';
+  fetch(url)
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (!d.ok) { setStatus('❌ Xato'); toast('❌ Telegram xatosi'); return; }
+      var msgs = d.result;
+      var found = null;
+      for (var i = msgs.length - 1; i >= 0; i--) {
+        var msg = msgs[i].message;
+        if (msg && msg.text && msg.text.indexOf('SUVSAVDO_BACKUP') === 0) {
+          found = msg.text; break;
+        }
+      }
+      if (found) {
+        try {
+          var jsonStr = found.replace('💾 SUVSAVDO_BACKUP\n', '');
+          var parsed = JSON.parse(jsonStr);
+          DB = parsed;
+          if (!Array.isArray(DB.products)) DB.products = [];
+          if (typeof DB.days !== 'object' || !DB.days) DB.days = {};
+          saveLocal();
+          render();
+          setStatus('✅ Yuklandi!');
+          toast('✅ Ma\'lumotlar yuklandi!');
+        } catch(e) { setStatus('❌ Xato'); toast('❌ Ma\'lumot noto\'g\'ri'); }
+      } else {
+        setStatus('Backup topilmadi');
+        toast('⚠️ Backup topilmadi');
+      }
+    })
+    .catch(function() { setStatus('❌ Internet yo\'q'); toast('❌ Internet yo\'q!'); });
+}
+
+// ── KUNLIK HISOBOT TELEGRAM GA ─────────────────────────────────
+function sendDailyReport() {
+  var prods = DB.products;
+  var c = todayCounts();
+  var tq = 0, ts = 0;
+  var rows = '';
+  for (var i = 0; i < prods.length; i++) {
+    var q = c[prods[i].id] || 0;
+    if (q > 0) {
+      tq += q; ts += q * prods[i].price;
+      rows += '💧 ' + prods[i].name + ': ' + q + ' dona = ' + (q * prods[i].price).toLocaleString() + ' so\'m\n';
+    }
+  }
+  if (!rows) { toast('⚠️ Bugun hech narsa sotilmagan'); return; }
+  var text = '📊 <b>Kunlik hisobot — ' + todayKey() + '</b>\n\n' + rows
+    + '\n💰 <b>Jami: ' + ts.toLocaleString() + ' so\'m</b>\n📦 Jami dona: ' + tq;
+  sendToTelegram(text)
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (d.ok) toast('📊 Hisobot Telegramga yuborildi!');
+      else toast('❌ Xato yuz berdi');
+    })
+    .catch(function() { toast('❌ Internet yo\'q!'); });
+}
+
+// ── YORDAMCHI ────────────────────────────────────────────────
+function todayCounts() {
+  var k = todayKey();
+  if (!DB.days[k]) DB.days[k] = {};
+  return DB.days[k];
+}
+
+function esc(s) {
+  return ('' + s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function toast(msg) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast on';
+  clearTimeout(el._t);
+  el._t = setTimeout(function() { el.className = 'toast'; }, 2500);
+}
+
+// ── RENDER ────────────────────────────────────────────────────
+function render() {
+  var prods = DB.products;
+  var c = todayCounts();
+  var el = document.getElementById('plist');
+  var tq = 0, ts = 0;
+
+  if (!prods.length) {
+    el.innerHTML = '<div class="empty"><div class="ei">💧</div>'
+      + '<p>Hali suv turi qo\'shilmagan<br><span style="font-size:12px">Quyidan qo\'shing</span></p></div>';
+    document.getElementById('s-qty').textContent = '0';
+    document.getElementById('s-sum').textContent = '0';
+    return;
+  }
+
+  var html = '';
+  for (var i = 0; i < prods.length; i++) {
+    var p = prods[i];
+    var q = c[p.id] || 0;
+    tq += q; ts += q * p.price;
+    html += '<div class="pc">'
+      + '<div class="ptop"><div>'
+      + '<div class="pn">' + esc(p.name) + '</div>'
+      + '<div class="pp">' + p.price.toLocaleString() + ' so\'m / dona</div>'
+      + '</div><button class="dbtn" data-del="' + p.id + '">🗑</button></div>'
+      + '<div class="crow">'
+      + '<button class="cbtn mn" data-min="' + p.id + '">−</button>'
+      + '<div class="cdp"><span class="cn" id="q-' + p.id + '">' + q + '</span><span class="cl">dona</span></div>'
+      + '<button class="cbtn pl" data-pls="' + p.id + '">+</button>'
+      + '</div>'
+      + '<div class="psub" id="r-' + p.id + '">= ' + (q * p.price).toLocaleString() + ' so\'m</div>'
+      + '</div>';
+  }
+  el.innerHTML = html;
+  document.getElementById('s-qty').textContent = tq;
+  document.getElementById('s-sum').textContent = ts.toLocaleString();
+}
+
+function recalc() {
+  var c = todayCounts(), tq = 0, ts = 0;
+  for (var i = 0; i < DB.products.length; i++) {
+    var q = c[DB.products[i].id] || 0;
+    tq += q; ts += q * DB.products[i].price;
+  }
+  document.getElementById('s-qty').textContent = tq;
+  document.getElementById('s-sum').textContent = ts.toLocaleString();
+}
+
+// ── COUNTER ───────────────────────────────────────────────────
+document.getElementById('plist').addEventListener('click', function(e) {
+  var btn = e.target;
+
+  var pid = btn.getAttribute('data-pls');
+  if (pid) {
+    var c = todayCounts(); c[pid] = (c[pid] || 0) + 1; saveLocal();
+    var p = null;
+    for (var i = 0; i < DB.products.length; i++) { if (DB.products[i].id === pid) { p = DB.products[i]; break; } }
+    if (p) {
+      var qEl = document.getElementById('q-' + pid);
+      var rEl = document.getElementById('r-' + pid);
+      if (qEl) qEl.textContent = c[pid];
+      if (rEl) rEl.textContent = '= ' + (c[pid] * p.price).toLocaleString() + ' so\'m';
+    }
+    recalc(); return;
+  }
+
+  var mid = btn.getAttribute('data-min');
+  if (mid) {
+    var c = todayCounts();
+    if ((c[mid] || 0) > 0) { c[mid]--; saveLocal(); }
+    var p = null;
+    for (var i = 0; i < DB.products.length; i++) { if (DB.products[i].id === mid) { p = DB.products[i]; break; } }
+    if (p) {
+      var q = c[mid] || 0;
+      var qEl = document.getElementById('q-' + mid);
+      var rEl = document.getElementById('r-' + mid);
+      if (qEl) qEl.textContent = q;
+      if (rEl) rEl.textContent = '= ' + (q * p.price).toLocaleString() + ' so\'m';
+    }
+    recalc(); return;
+  }
+
+  var did = btn.getAttribute('data-del');
+  if (did) {
+    if (!confirm('Bu suv turini o\'chirmoqchimisiz?')) return;
+    var np = [];
+    for (var i = 0; i < DB.products.length; i++) { if (DB.products[i].id !== did) np.push(DB.products[i]); }
+    DB.products = np;
+    var c = todayCounts(); delete c[did];
+    saveLocal(); render(); return;
+  }
+});
+
+// ── QO'SHISH ──────────────────────────────────────────────────
+document.getElementById('add-btn').addEventListener('click', function() {
+  var ni = document.getElementById('inp-name');
+  var pi = document.getElementById('inp-price');
+  var name = ni.value.trim();
+  var price = parseInt(pi.value, 10);
+  if (!name) { toast('⚠️ Suv nomini kiriting!'); ni.focus(); return; }
+  if (!price || isNaN(price) || price < 1) { toast('⚠️ To\'g\'ri narx kiriting!'); pi.focus(); return; }
+  for (var i = 0; i < DB.products.length; i++) {
+    if (DB.products[i].name.toLowerCase() === name.toLowerCase()) { toast('⚠️ Bu nom allaqachon bor!'); return; }
+  }
+  DB.products.push({ id: 'p' + Date.now(), name: name, price: price });
+  saveLocal();
+  ni.value = ''; pi.value = '';
+  render();
+  toast('✅ ' + name + ' qo\'shildi!');
+  ni.focus();
+});
+
+// ── TARIX ────────────────────────────────────────────────────
+document.getElementById('nav-btn').addEventListener('click', function() {
+  var mv = document.getElementById('v-main');
+  var hv = document.getElementById('v-hist');
+  if (hv.style.display === 'none') {
+    mv.style.display = 'none'; hv.style.display = 'block';
+    this.textContent = '← Orqaga'; renderHistory();
+  } else {
+    hv.style.display = 'none'; mv.style.display = 'block';
+    this.textContent = '📋 Tarix';
+  }
+});
+
+function renderHistory() {
+  var el = document.getElementById('hlist');
+  var prods = DB.products;
+  var keys = Object.keys(DB.days).sort().reverse();
+  var valid = [];
+  for (var i = 0; i < keys.length; i++) {
+    var c = DB.days[keys[i]];
+    var ids = Object.keys(c);
+    for (var j = 0; j < ids.length; j++) { if (c[ids[j]] > 0) { valid.push(keys[i]); break; } }
+  }
+  if (!valid.length) {
+    el.innerHTML = '<div class="nohist">📭 Hali tarix yo\'q<br><span style="font-size:12px">Bugun suv sotsangiz shu yerda ko\'rinadi</span></div>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < valid.length; i++) {
+    var k = valid[i]; var c = DB.days[k];
+    var tq = 0, ts = 0, rows = '';
+    for (var j = 0; j < prods.length; j++) {
+      var p = prods[j]; var q = c[p.id] || 0;
+      if (q > 0) {
+        tq += q; ts += q * p.price;
+        rows += '<div class="hr2"><span class="hn">💧 ' + esc(p.name) + '</span>'
+          + '<span class="hv">' + q + ' × ' + p.price.toLocaleString() + ' = ' + (q * p.price).toLocaleString() + '</span></div>';
+      }
+    }
+    if (!rows) continue;
+    html += '<div class="hc"><div class="dhdr"><span class="dd">📅 ' + k + '</span>'
+      + '<span class="dt">' + ts.toLocaleString() + ' so\'m</span></div>'
+      + rows + '<div class="hfoot">Jami: ' + tq + ' dona sotildi</div></div>';
+  }
+  el.innerHTML = html || '<div class="nohist">📭 Hali tarix yo\'q</div>';
+}
+
+// ── TUGMALAR ──────────────────────────────────────────────────
+document.getElementById('sync-btn').addEventListener('click', function() {
+  saveLocal();
+  saveToTelegram();
+});
+
+document.getElementById('load-btn').addEventListener('click', function() {
+  loadFromTelegram();
+});
+
+// Kunlik hisobot — tarix tugmasi uzoq bosilsa
+document.getElementById('nav-btn').addEventListener('contextmenu', function(e) {
+  e.preventDefault(); sendDailyReport();
+});
+
+// ── ISHGA TUSHIRISH ───────────────────────────────────────────
+loadLocal();
+var d = new Date();
+var mn = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktyabr','Noyabr','Dekabr'];
+var wn = ['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'];
+document.getElementById('today-lbl').textContent = wn[d.getDay()] + ', ' + d.getDate() + ' ' + mn[d.getMonth()] + ' ' + d.getFullYear();
+render();
+</script>
+</body>
+</html>
